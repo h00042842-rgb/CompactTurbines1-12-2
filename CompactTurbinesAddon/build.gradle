@@ -1,0 +1,51 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = '1.0.0'
+group = 'ru.mrbrein.ctiridium'
+archivesBaseName = 'CompactTurbinesAddon'
+
+sourceCompatibility = targetCompatibility = '1.8'
+
+minecraft {
+    version = '1.12.2-14.23.5.2860'
+    runDir = 'run'
+    mappings = 'stable_39'
+}
+
+task decodeRodTexture {
+    doLast {
+        def encoded = file('src/main/resources/assets/ctiridium/textures/items/iridium_rod.png.b64')
+        def decoded = file('src/main/resources/assets/ctiridium/textures/items/iridium_rod.png')
+        decoded.bytes = encoded.text.trim().decodeBase64()
+    }
+}
+
+processResources {
+    dependsOn decodeRodTexture
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', '1.12.2'
+    exclude '**/*.png.b64'
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': '1.12.2'
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+        exclude '**/*.png.b64'
+    }
+}
+
+jar {
+    // IC2 API compile stubs must never be shipped; the real classes are supplied by IC2.
+    exclude 'ic2/api/**'
+}
