@@ -1,0 +1,10 @@
+[
+  {
+    "modid": "ctiridium",
+    "name": "CompactTurbines Addon",
+    "description": "Adds an IC2 metal former recipe and the Iridium Rod used by the iridium kinetic rotor recipe.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "dependencies": ["ic2", "ckg"]
+  }
+]
