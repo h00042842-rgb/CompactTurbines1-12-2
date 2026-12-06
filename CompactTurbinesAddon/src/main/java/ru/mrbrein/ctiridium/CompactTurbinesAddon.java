@@ -16,7 +16,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 public class CompactTurbinesAddon {
     public static final String MODID = "ctiridium";
     public static final String NAME = "CompactTurbines Addon";
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.0.1";
 
     public static final Item IRIDIUM_ROD = new Item()
             .setRegistryName(MODID, "iridium_rod")
@@ -31,7 +31,11 @@ public class CompactTurbinesAddon {
         }
         iridiumOre.setCount(9);
         ItemStack output = new ItemStack(IRIDIUM_ROD, 1);
-        boolean added = Recipes.metalformerExtruding.addRecipe(iridiumOre, output, null, false);
+        if (Recipes.inputFactory == null || Recipes.metalformerExtruding == null) {
+            throw new IllegalStateException("IC2 Metal Former Extruding API is not initialized");
+        }
+        boolean added = Recipes.metalformerExtruding.addRecipe(
+                Recipes.inputFactory.forStack(iridiumOre), null, false, output);
         if (!added) {
             throw new IllegalStateException("Could not register the Iridium Rod metal former recipe");
         }
