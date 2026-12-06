@@ -8,23 +8,33 @@ Target environment: Minecraft 1.12.2, Forge 14.23.5.2860, IndustrialCraft 2 Expe
 - `patches/rotor_iridium.json`: the Iridium Kinetic Gearbox Rotor recipe uses `ctiridium:iridium_rod` instead of a diamond block.
 - `CompactTurbinesAddon/`: Forge addon source. It registers **Iridium Rod**, its model and RU/EN names, and the IC2 Metal Former **Extruding** recipe: 9 IC2 Iridium Ore -> 1 Iridium Rod.
 
-## Installation
+## Patch the CompactTurbines JAR
 
-1. Install Forge 1.12.2-14.23.5.2860 and IC2 Experimental 2.8.222-ex112.
-2. Use the patched CompactTurbines JAR with the two recipe files from `patches/` included at `assets/ckg/recipes/`.
-3. Build the addon source with Java 8 and Gradle 4.10.3, then put the resulting addon JAR into the `mods` folder.
-
-## Build
-
-From `CompactTurbinesAddon/` run:
+Use the original CompactTurbines 1.12.2 JAR you already have:
 
 ```bash
-gradle --no-daemon build
+python tools/patch_recipes.py original-compactturbines.jar CompactTurbines-IridiumRecipes.jar
+```
+
+The script verifies the two expected recipe paths, patches them, and checks ZIP integrity and JSON syntax.
+
+## Build the addon
+
+From `CompactTurbinesAddon/` run with Java 8 and Gradle 4.10.3:
+
+```bash
+gradle --no-daemon clean build
 ```
 
 The GitHub Actions workflow `.github/workflows/build.yml` performs this build with Java 8 and publishes the compiled JAR as a workflow artifact.
 
 The project includes compile-time IC2 API stubs solely to allow compilation without redistributing the IC2 JAR. They are excluded from the output JAR; the actual API classes are supplied by IC2 at runtime. The rod texture is stored as base64 source and decoded during the build.
+
+## Installation
+
+1. Install Forge 1.12.2-14.23.5.2860 and IC2 Experimental 2.8.222-ex112.
+2. Replace the old CompactTurbines JAR with the patched JAR.
+3. Put the compiled `CompactTurbinesAddon` JAR into the `mods` folder.
 
 ## Validation status
 
