@@ -48,8 +48,6 @@ public class CompactTurbinesAddon {
     @Mod.EventBusSubscriber(modid = MODID, value = net.minecraftforge.fml.relauncher.Side.CLIENT)
     public static class ClientRegistryHandler {
         @SubscribeEvent
-        @net.minecraftforge.fml.common.Mod.EventBusSubscriber
-        @net.minecraftforge.fml.common.eventhandler.SubscribeEvent
         @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
         public static void registerModels(net.minecraftforge.client.event.ModelRegistryEvent event) {
             net.minecraftforge.client.model.ModelLoader.setCustomModelResourceLocation(
