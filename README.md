@@ -20,7 +20,7 @@ The script verifies the two expected recipe paths, patches them, and checks ZIP 
 
 ## Build the addon
 
-From `CompactTurbinesAddon/` run with Java 8 and Gradle 4.10.3:
+From `CompactTurbinesAddon/` run with Java 8 and Gradle 7.6.4:
 
 ```bash
 gradle --no-daemon clean build
