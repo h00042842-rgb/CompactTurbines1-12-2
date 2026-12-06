@@ -20,7 +20,7 @@ public class CompactTurbinesAddon {
 
     public static final Item IRIDIUM_ROD = new Item()
             .setRegistryName(MODID, "iridium_rod")
-            .setUnlocalizedName(MODID + ".iridium_rod")
+            .setTranslationKey(MODID + ".iridium_rod")
             .setMaxStackSize(64);
 
     @Mod.EventHandler
