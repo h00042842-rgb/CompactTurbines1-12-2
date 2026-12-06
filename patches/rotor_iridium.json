@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" B ", "BDB", " B "],
+  "key": {
+    "B": { "item": "ckg:blade_iridium" },
+    "D": { "item": "ctiridium:iridium_rod" }
+  },
+  "result": { "item": "ckg:rotor_iridium" }
+}
