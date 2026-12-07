@@ -3,7 +3,7 @@
   "pattern": ["ODO", "ODO", "ODO"],
   "key": {
     "D": { "item": "ic2:misc_resource", "data": 1 },
-    "O": { "item": "ic2:crafting", "data": 4 }
+    "O": { "item": "minecraft:obsidian" }
   },
   "result": { "item": "ckg:blade_iridium" }
 }
