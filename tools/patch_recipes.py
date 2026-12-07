@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Patch the two IC2 iridium recipes in a supplied CompactTurbines 1.12.2 JAR."""
+"""Patch the two iridium recipes in a supplied CompactTurbines 1.12.2 JAR."""
 import argparse
 import json
 import os
@@ -11,7 +11,7 @@ BLADE = {
     "pattern": ["ODO", "ODO", "ODO"],
     "key": {
         "D": {"item": "ic2:misc_resource", "data": 1},
-        "O": {"item": "ic2:crafting", "data": 4},
+        "O": {"item": "minecraft:obsidian"},
     },
     "result": {"item": "ckg:blade_iridium"},
 }
@@ -24,6 +24,7 @@ ROTOR = {
     },
     "result": {"item": "ckg:rotor_iridium"},
 }
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -47,7 +48,7 @@ def main():
             with zipfile.ZipFile(temp_path, "w", zipfile.ZIP_DEFLATED) as target:
                 for name in source.namelist():
                     if name in replacements:
-                        data = (json.dumps(replacements[name], indent=2) + "\n").encode("utf-8")
+                        data = (json.dumps(replacements[name], indent=2) + "\\n").encode("utf-8")
                     else:
                         data = source.read(name)
                     target.writestr(name, data)
@@ -61,6 +62,7 @@ def main():
     finally:
         if os.path.exists(temp_path):
             os.remove(temp_path)
+
 
 if __name__ == "__main__":
     main()
